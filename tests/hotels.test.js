@@ -18,16 +18,18 @@ test('四处住宿都已订，纽约是 AVA Fort Greene 公寓', () => {
   assert.equal(nyc.addr, '343 Gold St, Brooklyn, NY 11201');
   assert.ok(!/3810|Apt|Apartment/.test(JSON.stringify(HOTELS)), '房号不放进公开网站');
   assert.equal(HOTELS.reduce((n, h) => n + h.nights, 0), 13);
-  assert.ok(BOOKED_CNY > 4000 && BOOKED_CNY < 4200, `已订合计异常：${BOOKED_CNY}`);
+  // 2026-12-16 三家改订后按确认函实付：波士顿 ¥1,879 + 华盛顿 ¥1,219 + 费城 ¥1,792
+  assert.equal(BOOKED_CNY, 1879 + 1219 + 1792, `已订合计异常：${BOOKED_CNY}`);
   assert.equal(hotelUsd(nyc), 630);
 });
 
 test('每日行程的“住”写的是订的酒店', () => {
   const days = buildDays(state());
   const by = (id) => days.find((d) => d.id === id).stay;
-  assert.match(by('1218'), /欢朋.*811 Massachusetts Ave/);
+  assert.match(by('1218'), /希尔顿逸林.*240 Mt Vernon St/);
   assert.match(by('1222'), /希尔顿花园酒店.*1225 First St NE/);
-  assert.match(by('1223'), /温德姆.*400 Arch St/);
+  assert.match(by('1223'), /Live!.*900 Packer Ave/);
+  assert.ok(!/811 Massachusetts|400 Arch St|欢朋|温德姆/.test(JSON.stringify(days)), '行程里还有改订前的旧酒店');
   assert.match(by('1224'), /AVA Fort Greene.*343 Gold St/);
   assert.match(by('1230'), /AVA Fort Greene|机场酒店/);
   const text = JSON.stringify(days);

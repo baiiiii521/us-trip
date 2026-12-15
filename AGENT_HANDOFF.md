@@ -128,3 +128,12 @@ Barry 说旧样子「太素、像表格、东西不好找」，让新设计不�
 - 还没做：订单夹按日期分段画成线路。
 - 节日彩蛋（2026-11-17）：美东 12/24 平安夜整套换松针绿、12/25 圣诞节换酒红，顶栏挂彩灯、全屏下雪，首页和今天页当天第一次打开弹贺卡（codex 节日图）。逻辑在 `miniprogram/lib/festive.js`，`app.js` 包了一层 Page 把 `festive` 塞进每页，每页第一行 `<page-meta page-style>` 盖配色；组件 `components/festive`。预览：`NOW=2026-12-24T22:00Z node scripts/mp-preview.mjs today`。
 - 图上不再标「AI 示意图」（Barry 2026-11-17 要求）；真实照片的作者署名保留（许可要求），首页底部那行说明还在。
+
+## 2026-12-16 三家酒店改订（只改了网站，小程序暂不同步）
+
+- 波士顿：Hampton Inn（811 Massachusetts Ave）→ DoubleTree by Hilton Boston Bayside，240 Mt Vernon St（多切斯特，红线 JFK/UMass 站走 5 分钟），停车约 $27/天。
+- 华盛顿：Hilton Garden Inn U.S. Capitol 不变（房型两张大床）。
+- 费城：Wyndham（400 Arch St）→ Live! Casino & Hotel，900 Packer Ave（南费城体育场区，76人主场走 15 分钟，住客免费停车）。12/23 行程按新位置重排：先停车，宽街线去市中心，散场走回酒店；独立厅定时票改订 14:30 前后。
+- 订单号、确认号只在 `private/itinerary.json` 的 hotelRefs（随证件包加密上服务器），不进仓库。
+- Barry 要求小程序先不改：`miniprogram/.sync-hold` 写了原因，`tests/miniprogram.test.js` 的同步检查因此跳过。小程序要跟上时删掉该文件、跑 `node scripts/mp-sync-shared.mjs`，并改 `miniprogram/pages/days/days.js` 的 HOTEL_LL 坐标。
+- 打印版行程单：`node scripts/print-itinerary.mjs` → `print/美东行程单.pdf`（中文 A4，不印确认号）。

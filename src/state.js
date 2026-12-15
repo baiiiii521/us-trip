@@ -17,7 +17,7 @@ export const DEFAULTS = {
   nav: 'google',
   choice: { s1: 'train', s2: 'train', s3: 'bus', s4: 'bus' },
   // 机票 ¥12,200（去程 6,000 + 返程 6,200）÷ 6.8；酒店按已订订单的每晚实价
-  budget: { flights: 1794, rate: 6.8, bos: 108, dc: 86, phl: 109, apt: 90, food: 65, carDay: 105, oneWay: 100, carCny: 4300 },
+  budget: { flights: 1794, rate: 6.8, bos: 92, dc: 90, phl: 286, apt: 90, food: 65, carDay: 105, oneWay: 100, carCny: 4300 },
   opts: { ewr: false, summit: false, ins: false },
   todo: {},
   visited: {},
@@ -52,6 +52,10 @@ export function migrate(o) {
     delete o.budget.lic;
     if (!o.budget.flights) o.budget.flights = 1794;
     if (!o.budget.apt) o.budget.apt = 90;
+    // 2026-12-16 三家酒店改订：手机里存的还是旧默认房价就换成新的（自己改过的不动）
+    if (o.budget.bos === 108) o.budget.bos = 92;
+    if (o.budget.dc === 86) o.budget.dc = 90;
+    if (o.budget.phl === 109) o.budget.phl = 286;
   }
   return o;
 }

@@ -11,7 +11,7 @@ export const CONFIRMS = [
   { id: 'cf-ferry', by: '12/19', text: 'MBTA F4 渡轮周日有没有 10:00 前后的班次', how: 'mbta.com 查 Charlestown Ferry 时刻表；没有就从 North Station 走 20 分钟' },
   { id: 'cf-pepe', by: '12/20', text: '纽黑文 Frank Pepe 披萨 12/21 周一几点开门（10:30 和 11:00 两种说法）', how: '官网 pepespizzeria.com 或 Google 地图' },
   { id: 'cf-dctree', by: '12/21', text: '国家圣诞树晚上亮到几点（往年平日到 22:00）', how: 'thenationaltree.org' },
-  { id: 'cf-indep', by: '12/22', text: '独立厅定时票是 14:15 前后那一场，当天末场时间', how: 'recreation.gov 订单邮件', vendors: ['rec'] },
+  { id: 'cf-indep', by: '12/22', text: '独立厅定时票是 14:30 前后那一场，当天末场时间', how: 'recreation.gov 订单邮件', vendors: ['rec'] },
   { id: 'cf-sixt', by: '12/23', text: 'Sixt Battery Park 平安夜几点关门（官网写节假日 07:30–13:00，携程写到 18:00）', how: 'Sixt App 里看门店，或打门店电话；确认不了就按 12:15 前还' },
   { id: 'cf-apt', by: '12/23', text: '布鲁克林公寓 12/24 中午能不能先放行李，钥匙怎么拿', how: '问房东；回复存进订单夹的公寓那一格' },
   { id: 'cf-rock', by: '12/23', text: '洛克菲勒圣诞树平安夜和圣诞日的亮灯时间', how: 'rockefellercenter.com' },

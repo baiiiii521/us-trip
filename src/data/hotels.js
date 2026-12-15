@@ -2,22 +2,24 @@
 // 纽约公寓只写大楼地址：房号、门禁码这类信息填在「订单夹」里，只存在自己手机上（网站是公开的）。
 export const HOTELS = [
   {
-    id: 'bos', city: 'bos', status: '已订', zh: '克罗斯敦中心欢朋酒店',
-    en: 'Hampton Inn & Suites Boston Crosstown Center', addr: '811 Massachusetts Ave, Boston, MA 02118', tel: '+1 617-445-6400',
-    checkIn: '12/18', checkOut: '12/21', nights: 3, room: '', cny: 2203, approx: true,
-    parking: '酒店自带停车场，按晚收费（约 $35–45/晚，以前台为准），入住时说要停 3 晚。'
+    // 2026-12-16 改订：原 Hampton Inn（811 Massachusetts Ave）换成这家，携程订单已付 ¥1,878.60
+    id: 'bos', city: 'bos', status: '已订', zh: '波士顿湾畔希尔顿逸林酒店',
+    en: 'DoubleTree by Hilton Hotel Boston Bayside', addr: '240 Mt Vernon St, Boston, MA 02125', tel: '+1 617-822-3600',
+    checkIn: '12/18', checkOut: '12/21', nights: 3, room: '两张双人床', cny: 1879, approx: false,
+    parking: '酒店自带露天停车场，自助停车约 $27/天（希尔顿官网价，可随时进出），入住时说要停 3 晚。'
   },
   {
     id: 'dc', city: 'dc', status: '已订', zh: '国会山希尔顿花园酒店',
     en: 'Hilton Garden Inn Washington DC/U.S. Capitol', addr: '1225 First St NE, Washington, DC 20002', tel: '+1 202-408-4870',
-    checkIn: '12/21', checkOut: '12/23', nights: 2, room: '', cny: 1170, approx: true,
+    checkIn: '12/21', checkOut: '12/23', nights: 2, room: '两张大床', cny: 1219, approx: false,
     parking: '代客泊车或附近车库（约 $40–55/晚）。入住前打电话问清楚车高限制和进出时间。'
   },
   {
-    id: 'phl', city: 'phl', status: '已订', zh: '费城历史区温德姆酒店',
-    en: 'Wyndham Philadelphia Historic District', addr: '400 Arch St, Philadelphia, PA 19106', tel: '+1 215-923-8660',
-    checkIn: '12/23', checkOut: '12/24', nights: 1, room: '', cny: 741, approx: true,
-    parking: '酒店有停车场（约 $35–45/晚）。老城区路边停车查得很严，别停街边过夜。'
+    // 2026-12-16 改订：原 Wyndham（400 Arch St，老城区）换成南费城体育场区这家，离 76人主场走路十几分钟
+    id: 'phl', city: 'phl', status: '已订', zh: '费城 Live! 赌场酒店',
+    en: 'Live! Casino & Hotel Philadelphia', addr: '900 Packer Ave, Philadelphia, PA 19148', tel: '+1 833-472-5483',
+    checkIn: '12/23', checkOut: '12/24', nights: 1, room: '豪华大床（无障碍房）', cny: 1792, approx: false, payAtHotelCny: 155,
+    parking: '酒店有室内停车楼，住客自助停车免费（多家订房平台写的；入住时再问一句）。散场后走回来，车不用动。'
   },
   {
     id: 'nyc', city: 'nyc', status: '已订', zh: 'AVA Fort Greene 公寓',

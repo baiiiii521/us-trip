@@ -39,3 +39,6 @@ mp-preview/
 .impeccable/questions/
 .impeccable/review/
 .impeccable/mocks/
+
+# 打印版行程单（scripts/print-itinerary.mjs 生成）
+print/

@@ -1,0 +1,2 @@
+2026-12-16 Barry：三家酒店改订先只更新网站，小程序先不改（波士顿换 DoubleTree Bayside、费城换 Live! Casino & Hotel）。
+小程序要跟上时：删掉这个文件，跑 node scripts/mp-sync-shared.mjs，再检查 miniprogram/pages/days/days.js 里的 HOTEL_LL 坐标。

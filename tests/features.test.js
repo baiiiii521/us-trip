@@ -129,7 +129,7 @@ test('今天模式：导航按钮指向景点、球馆、开车目的地酒店�
   const st = S(); st.rent = 'jfk';
   const days = buildDays(st);
   const html = (at) => renderHome(st, { now: at, weather: null });
-  assert.match(html(new Date(2026, 11, 18, 14, 30)), /导航到 克罗斯敦中心欢朋酒店/);
+  assert.match(html(new Date(2026, 11, 18, 14, 30)), /导航到 波士顿湾畔希尔顿逸林酒店/);
   assert.match(html(new Date(2026, 11, 20, 19, 15)), /导航到 TD Garden/);
   assert.match(html(new Date(2026, 11, 20, 19, 15)), /凯尔特人 vs 活塞 · TD Garden/);
   assert.match(html(new Date(2026, 11, 30, 23, 0)), /导航到 纽瓦克机场 C 航站楼/);

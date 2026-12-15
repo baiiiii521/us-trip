@@ -11,9 +11,9 @@ const LAX_T7 = { name: '洛杉矶机场 T7', q: 'LAX Terminal 7, Los Angeles, CA
 
 // 已订酒店的“最后一公里”提示，前面注明最近的地铁站
 const T = {
-  bos: '橙线 Massachusetts Ave 站（走 8 分钟）',
+  bos: '红线 JFK/UMass 站（走 5 分钟）',
   dc: '红线 NoMa–Gallaudet 站（走 5 分钟）／联合车站走 10 分钟',
-  phl: '集市-法兰克福线 5th St 站（走 3 分钟，站口在 Market St 上）',
+  phl: '宽街线 NRG 站（走 10 分钟）',
   nyc: 'DeKalb Av 站（B/Q/R，走 6 分钟）／Jay St–MetroTech 站（A/C/F/R，走 8 分钟）'
 };
 
@@ -32,7 +32,7 @@ export function buildDays(state) {
         { t: '13:00 取车', drive: 'pickup', text: `${PICKUP.jfk.how} 准备好驾照原件 + 翻译件、护照、主驾驶的信用卡；两人都登记为驾驶员，确认含过路费电子收费服务。取车时绕车拍一圈视频。` },
         { t: '14:00', leg: 's1' },
         { t: '16:00', text: '必停一次：康州 I-95 上的 Milford 服务区（离 JFK 约 1.5 小时）。上厕所、换人开。先喝咖啡再眯 20 分钟，醒来咖啡因正好起效。不困也要停：这时候身体是北京时间凌晨 5 点。' },
-        { t: '19:00 前后', text: '到酒店（811 Massachusetts Ave）：车直接开进酒店停车场，行李上楼。入住后附近简单吃饭，早睡倒时差。' }
+        { t: '19:00 前后', text: '到酒店（240 Mt Vernon St，多切斯特区，挨着 JFK/UMass 地铁站）：I-93 北 15 号出口 Columbia Rd 下，车开进酒店停车场，行李上楼。入住后酒店里或附近简单吃饭，早睡倒时差。' }
       ],
       warn: DRIVES.s1.risk,
       tips: ['周五下午出纽约是一周最堵的时候，晚高峰前过了 Whitestone 大桥会好很多。', '12/17 下午 13:45 郑州起飞，行李在福州要重新托运一次，值机时问一句能不能直挂到 JFK。', `酒店最近的地铁是${T.bos}，12/19、12/20 车停着不动，全程坐地铁。`],
@@ -46,7 +46,7 @@ export function buildDays(state) {
         { t: '10:55 落地', slot: 'flight-in', text: 'MF849 从福州 09:20 起飞，JFK T4 10:55 落地。前一段是 12/17 13:45 郑州 CGO T2（MF8280），福州跨夜中转 17h25m，行李要在福州取出来重新托运。入境排队 1.5–2 小时，食品如实申报。' },
         { t: '+2h', text: 'AirTrain 到 Jamaica，换长岛铁路 LIRR 到 Penn Station。AirTrain 约 $8.75，LIRR 市内票 $5.25–7.25，刷卡进出。', pois: ['moynihan'] },
         { t: '+3h', leg: 's1' },
-        { t: '到站', text: 'South Station 到酒店（811 Massachusetts Ave，South End 边上）约 2 英里：带行李直接打车 10 分钟（$12–15）；想省钱就走到 Downtown Crossing 坐橙线两站到 Massachusetts Ave，再走 8 分钟。', pois: ['south-station'] },
+        { t: '到站', text: 'South Station 到酒店（240 Mt Vernon St，多切斯特区）约 3 英里：带行李打车 10 分钟（$15–20）；想省钱就在 South Station 坐红线往 Ashmont / Braintree 方向 3 站到 JFK/UMass，出站走 5 分钟。', pois: ['south-station'] },
         { t: '晚上', text: '入住，酒店附近简单吃饭，早睡倒时差。' }
       ],
       tips: ['火车选落地时间 + 4 小时以后的班次，在车上补觉。到达层有人拉客“Need a taxi?”是黑车，直接走开。', '12/17 下午 13:45 郑州起飞，行李在福州要重新托运一次，值机时问一句能不能直挂到 JFK。', `酒店最近的地铁是${T.bos}，之后几天都从这儿进出。`],
@@ -58,7 +58,7 @@ export function buildDays(state) {
   days.push({
     id: '1219', md: '12/19', wd: '周六', city: 'bos', title: '哈佛、MIT、灯光秀',
     items: [
-      { t: '08:30', text: `坐 1 路公交去哈佛园，酒店门口 Massachusetts Ave 上车，不用换乘（约 35–40 分钟）；或者${T.bos}，换红线到 Harvard。时差会让你们五六点就醒，早点出门正好。哈佛园看铜像、Widener 图书馆外观；寒假期间楼内不开放，只逛校园。`, pois: ['harvard-yard'] },
+      { t: '08:30', text: `走 5 分钟到 JFK/UMass 站，坐红线往 Alewife 方向直达 Harvard，不用换乘（约 25 分钟）。时差会让你们五六点就醒，早点出门正好。哈佛园看铜像、Widener 图书馆外观；寒假期间楼内不开放，只逛校园。`, pois: ['harvard-yard'] },
       { t: '10:15', text: '哈佛广场逛书店，11:00 吃 Pinocchio\'s 披萨当早午饭。' },
       { t: '12:00', text: '红线两站到 Kendall/MIT：盖里设计的 Stata Center → Killian Court 和大圆顶。', pois: ['stata', 'mit-dome'] },
       { t: '13:30', text: '步行过 Harvard Bridge 到波士顿一侧，数桥面的 Smoot 刻度。河上风大，戴好帽子。', pois: ['harvard-bridge'] },
@@ -66,29 +66,29 @@ export function buildDays(state) {
       { t: '15:15', text: 'Newbury Street 东头接着公共花园：小鸭雕像 → 过马路上比肯山，橡果街赶在日落（16:15）前拍。', pois: ['public-garden', 'beacon-hill'] },
       { t: '16:30', text: '下山就是 Boston Common：天黑后圣诞树和青蛙塘溜冰场亮灯。' },
       { t: '17:15', text: '走 15 分钟（或 Park St 坐绿线一站）到昆西市场，早点吃晚饭：蛤蜊浓汤、龙虾卷。法纳尔厅圣诞树和 Blink! 灯光秀。', pois: ['faneuil-hall'] },
-      { t: '19:00', text: 'State 站坐橙线回酒店，争取 21 点睡。' }
+      { t: '19:00', text: 'State 站坐橙线一站到 Downtown Crossing，换红线往南 4 站到 JFK/UMass（约 20 分钟），走 5 分钟回酒店，争取 21 点睡。' }
     ],
-    tips: [...(rent === 'jfk' ? ['车停在酒店停车场不动，今天全程坐地铁，市区停车又贵又难找。'] : []), '今天的路线是一条线：哈佛 → MIT → 过桥 → Newbury 街 → 公共花园 → 比肯山 → 昆西市场，从西往东，不走回头路。', '波士顿地铁和公交可以直接刷信用卡或手机。', '酒店在 South End 生活区，晚上回来的路上餐馆比市中心多。'],
-    pace: { km: 10, lv: 3, cut: '下午实在太困：过桥后坐 1 路公交回酒店睡 40 分钟（定闹钟），傍晚只去昆西市场。' },
+    tips: [...(rent === 'jfk' ? ['车停在酒店停车场不动，今天全程坐地铁，市区停车又贵又难找。'] : []), '今天的路线是一条线：哈佛 → MIT → 过桥 → Newbury 街 → 公共花园 → 比肯山 → 昆西市场，从西往东，不走回头路。', '波士顿地铁和公交可以直接刷信用卡或手机。', '酒店在城南多切斯特区，离市中心远一点，但红线 JFK/UMass 站走 5 分钟，到市中心 10 分钟。'],
+    pace: { km: 10, lv: 3, cut: '下午实在太困：过桥后从 Kendall/MIT 坐红线直接回酒店睡 40 分钟（定闹钟），傍晚只去昆西市场。' },
     stay: `${stayText('bos')} · 续住`
   });
 
   days.push({
     id: '1220', md: '12/20', wd: '周日', city: 'bos', title: '宪法号、北区、凯尔特人',
     items: [
-      { t: '09:30', text: '今天不退房（酒店订到 12/21）。出门坐橙线到 State，换蓝线一站到 Aquarium。' },
+      { t: '09:30', text: '今天不退房（酒店订到 12/21）。出门坐红线到 Park St，换绿线一站到 Government Center，再换蓝线一站到 Aquarium（约 25 分钟）；也可以红线到 South Station，走 15 分钟到 Long Wharf。' },
       { t: '10:00', text: 'Long Wharf 坐 MBTA F4 渡轮到 Charlestown（约 10 分钟，票价同地铁）。周末班次少，先查时刻表，赶不上就从 North Station 步行约 20 分钟过去。' },
       { t: '10:30', text: '宪法号：免费，带护照过安检。海军官网写周三到周日 10:00–18:00。', pois: ['uss-constitution'], buy: ['uss'] },
       { t: '12:30', text: '走过 Charlestown 桥到北区（约 15 分钟）。午饭：Regina Pizzeria，甜品 cannoli 二选一。', pois: ['north-end'] },
       { t: '14:00', text: '自由之路片段，从北往南顺着走：老北教堂外观 → 保罗·里维尔故居外观 → 旧州议会。沿线墓园全部跳过。' },
       { t: '15:30', text: '绿线到 Copley：波士顿公共图书馆 Bates Hall，冬季周日下午开放，进去坐一会儿。', pois: ['bpl'] },
       { t: '16:30', text: '图书馆往北一个街口就是 Newbury Street，天黑了节日灯正好亮，走一小段。' },
-      { t: '17:00', text: '橙线 Back Bay 一站到 Massachusetts Ave，回酒店歇 1 小时，把明天要带走的箱子先收好。' },
-      { t: '18:30', text: '橙线到 North Station，晚饭在球馆楼下的 Hub Hall 美食广场或周边吃。' },
+      { t: '17:00', text: 'Copley 坐绿线到 Park St，换红线往南到 JFK/UMass（约 25 分钟），回酒店歇 1 小时，把明天要带走的箱子先收好。' },
+      { t: '18:30', text: '红线到 Downtown Crossing 换橙线到 North Station（约 25 分钟），晚饭在球馆楼下的 Hub Hall 美食广场或周边吃。' },
       { t: '20:00', game: 'bos' },
-      { t: '22:30', text: '散场不用挤地铁：TD Garden 就在 North Station 楼上，橙线 5 站到 Massachusetts Ave（约 12 分钟），再走 8 分钟回酒店。' }
+      { t: '22:30', text: '散场：TD Garden 就在 North Station 楼上，橙线 2 站到 Downtown Crossing，换红线往南 4 站到 JFK/UMass（约 25 分钟），再走 5 分钟回酒店。人挤或太累就打车，约 15 分钟、$20–30。' }
     ],
-    tips: ['TD Garden 不让带双肩包和大行李，今天别把箱子拖过去。', '橙线末班在午夜后不久，散场别在球场里拖太久。', '明天 07:30 要开长途：散场直接回酒店睡，别再加活动。'],
+    tips: ['TD Garden 不让带双肩包和大行李，今天别把箱子拖过去。', '橙线、红线末班都在午夜后不久，要换乘一次，散场别在球场里拖太久。', '明天 07:30 要开长途：散场直接回酒店睡，别再加活动。'],
     pace: { km: 8, lv: 2, cut: '累了砍掉自由之路片段：北区吃完直接坐绿线去图书馆坐着。' },
     stay: `${stayText('bos')} · 续住（第 3 晚）`
   });
@@ -153,34 +153,37 @@ export function buildDays(state) {
     stay: `${stayText('dc')} · 续住`
   });
 
-  // 费城半天：先把西边的（市场、LOVE 雕塑）看完，再回东边老城区，不来回折返；开球前留 1 小时休息
+  // 费城（2026-12-16 改订）：酒店在南费城体育场区（900 Packer Ave），76人主场走路就到，市中心坐宽街线 15 分钟。
+  // 白天坐地铁去市中心：先西边（市场、LOVE 雕塑），再东边老城区，不来回折返；傍晚回酒店歇一小时，散场走回酒店。
   const phlRest = [
-    { t: '13:00', text: '从 Reading Terminal 往西走 8 分钟：LOVE 雕塑拍照，旁边的圣诞市集白天顺路看一眼。', pois: ['love-park'] },
-    { t: '13:45', text: '回老城区：15th St 坐集市-法兰克福线 4 站到 5th St（或走 20 分钟）。' },
-    { t: '14:15', text: '独立厅（定时票，订 14:15 前后那一场）+ 对面的自由钟，就在酒店旁边两个街区。', pois: ['independence-hall', 'liberty-bell'], buy: ['rec'] },
-    { t: '15:45', text: 'Elfreth\'s Alley，美国最老的住家小巷，离酒店 5 分钟，赶在日落（16:40）前。', pois: ['elfreth'] },
-    { t: '16:15', text: '回酒店办入住，休息 1 小时。' },
-    { t: '17:30', text: '南费城 Pat\'s vs Geno\'s 芝士牛肉堡对决，打车 10 分钟，吃完直接去球馆。', pois: ['pats-genos'] },
+    { t: '13:45', text: '从 Reading Terminal 往西走 8 分钟：LOVE 雕塑拍照，旁边的圣诞市集白天顺路看一眼。', pois: ['love-park'] },
+    { t: '14:15', text: '去老城区：15th St 坐集市-法兰克福线 4 站到 5th St（或走 20 分钟）。' },
+    { t: '14:30', text: '独立厅（定时票，订 14:30 前后那一场）+ 对面的自由钟。', pois: ['independence-hall', 'liberty-bell'], buy: ['rec'] },
+    { t: '15:45', text: 'Elfreth\'s Alley，美国最老的住家小巷，从自由钟走 10 分钟，赶在日落（16:40）前。', pois: ['elfreth'] },
+    { t: '16:20', text: '回酒店：2nd St 坐集市-法兰克福线到 15th St，换宽街线往南坐到终点 NRG 站，走 10 分钟（共约 35 分钟）。办入住，歇 1 小时。' },
+    { t: '17:45', text: '南费城 Pat\'s vs Geno\'s 芝士牛肉堡对决，从酒店打车 10 分钟，吃完再打车 10 分钟到球馆。', pois: ['pats-genos'] },
     { t: '19:30', game: 'phi' },
-    { t: '22:00', text: '散场：宽街线（Broad Street Line）北上到 15th St，换集市-法兰克福线到 5th St，走 3 分钟回酒店；赛后有加开班次。' }
+    { t: '22:00', text: '散场直接走回酒店：球馆到 900 Packer Ave 约 1 公里，走 15 分钟，不用挤地铁、不用打车。' }
   ];
   days.push({
     id: '1223', md: '12/23', wd: '周三', city: 'phl', from: 'dc', title: '独立厅、芝士牛肉堡、76人',
     items: rent !== 'none' ? [
       { t: '08:30', text: '退房取车，行李进后备箱。' },
       { t: '08:45', leg: 's3' },
-      { t: '11:30', text: '到费城酒店（400 Arch St，老城区）：车停酒店停车场，行李寄存。午饭 Reading Terminal Market：DiNic\'s 烤猪肉三明治、Beiler\'s 甜甜圈（从酒店往西走 12 分钟）。', pois: ['reading-terminal'] },
+      { t: '11:15', text: '到费城酒店（900 Packer Ave，南费城体育场区）：I-95 北 17 号出口 Broad St / Packer Ave 下，酒店就在出口边。车停进酒店停车楼（住客免费），行李寄存。' },
+      { t: '11:40', text: '走 10 分钟到 NRG 站，坐宽街线往北 15 分钟到 Race-Vine 站，走 5 分钟到 Reading Terminal Market 吃午饭：DiNic\'s 烤猪肉三明治、Beiler\'s 甜甜圈。', pois: ['reading-terminal'] },
       ...phlRest
     ] : [
       { t: '08:30', text: '退房，走 10 分钟到联合车站（不用打车）。', pois: ['union-station-dc'] },
       { t: '09:30', leg: 's3' },
-      { t: '12:00', text: '到费城后打车 8 分钟到酒店（400 Arch St，老城区），先寄存行李。午饭 Reading Terminal Market：DiNic\'s 烤猪肉三明治、Beiler\'s 甜甜圈（从酒店往西走 12 分钟）。', pois: ['reading-terminal'] },
+      { t: '12:00', text: '到费城后打车 15 分钟到酒店（900 Packer Ave，南费城体育场区），先寄存行李。' },
+      { t: '12:40', text: '走 10 分钟到 NRG 站，坐宽街线往北到 Race-Vine 站，走 5 分钟到 Reading Terminal Market 吃午饭：DiNic\'s 烤猪肉三明治、Beiler\'s 甜甜圈。', pois: ['reading-terminal'] },
       ...phlRest
     ],
     tips: rent !== 'none'
-      ? ['去球馆别开车：散场堵、停车贵，坐地铁 15 分钟。车在酒店停车场过夜。', '独立厅上午 10 点以后要定时票，一般最后一场在 16:15 左右；12/24 只开到 15:00，所以今天看。', '费城地铁 SEPTA 可以刷卡，一张卡最多能替 5 个人付费。', '酒店在 Arch St 上，独立厅、自由钟、Elfreth\'s Alley 全在步行 5–10 分钟里。']
-      : ['费城地铁 SEPTA 可以刷卡，一张卡最多能替 5 个人付费。', '独立厅上午 10 点以后要定时票，一般最后一场在 16:15 左右；12/24 只开到 15:00，所以今天看。', '12/23 是圣诞前出行高峰，大巴千万别坐下午的车。', '酒店在 Arch St 上，独立厅、自由钟、Elfreth\'s Alley 全在步行 5–10 分钟里，明天走之前还能再看一眼。'],
-    pace: { km: 6, lv: 2, cut: '路上堵车到晚了：砍掉 LOVE 雕塑，午饭后直接回老城区看独立厅。' },
+      ? ['酒店离 76人主场只有一公里，去球馆、回酒店都走路；车停在酒店停车楼一整晚不用动。', '酒店是赌场酒店：进赌场区要年满 21 岁、带护照，酒店大堂和房间不受影响。', '独立厅上午 10 点以后要定时票，一般最后一场在 16:15 左右；12/24 只开到 15:00，所以今天看。', '费城地铁 SEPTA 可以刷卡，一张卡最多能替 5 个人付费。']
+      : ['酒店离 76人主场只有一公里，散场走回去；去市中心坐宽街线 15 分钟。', '酒店是赌场酒店：进赌场区要年满 21 岁、带护照，酒店大堂和房间不受影响。', '独立厅上午 10 点以后要定时票，一般最后一场在 16:15 左右；12/24 只开到 15:00，所以今天看。', '12/23 是圣诞前出行高峰，大巴千万别坐下午的车。'],
+    pace: { km: 7, lv: 2, cut: '路上堵车到晚了：砍掉 LOVE 雕塑，午饭后直接坐地铁去老城区看独立厅。' },
     stay: stayText('phl')
   });
 
@@ -198,7 +201,7 @@ export function buildDays(state) {
   days.push({
     id: '1224', md: '12/24', wd: '周四', city: 'nyc', from: 'phl', title: rent !== 'none' ? '开回纽约还车，平安夜中城 7 站' : '平安夜：中城 7 站看圣诞',
     items: rent !== 'none' ? [
-      { t: '08:15', text: '（可选）Rocky 铜像拍照：开车 10 分钟，博物馆有付费停车场，拍完就走。行李一直锁在后备箱。', pois: ['rocky-steps'] },
+      { t: '08:15', text: '（可选）Rocky 铜像拍照：从南费城开车约 20 分钟，博物馆有付费停车场，拍完就走。行李一直锁在后备箱。', pois: ['rocky-steps'] },
       { t: '09:00', leg: 's4' },
       { t: '11:15', text: `到公寓楼下（${NYC_ADDR}）：在大楼门口装卸区打双闪，一人看车，一人把行李搬进大楼。提前和房东约好中午能不能先放行李（入住一般 15:00 后）。房东不让提前放就别卸：直接开去还车，还完车带行李打车回公寓（约 15 分钟，$20–30）。` },
       { t: '11:35', text: '在布鲁克林这边把油加满（订单是满油取还，曼哈顿下城几乎没有加油站），保留小票，然后走布鲁克林大桥进曼哈顿。' },
@@ -207,7 +210,7 @@ export function buildDays(state) {
       { t: '14:30', text: '从 Whitehall St 坐 R/W 线到 34 St–Herald Sq（约 15 分钟），开始下午的中城 7 站。' },
       ...nyc24
     ] : [
-      { t: '09:00', text: '（可选）Rocky 铜像拍照，从酒店打车 10 分钟，不进馆、不爬台阶也可以。', pois: ['rocky-steps'] },
+      { t: '09:00', text: '（可选）Rocky 铜像拍照，从酒店打车约 20 分钟，不进馆、不爬台阶也可以；拍完直接打车去大巴站。', pois: ['rocky-steps'] },
       { t: '10:30', leg: 's4' },
       { t: '13:00', text: '到曼哈顿后去布鲁克林：Penn Station 坐长岛铁路 LIRR 到 Atlantic Terminal（20 分钟，带行李最省事），出站走 12 分钟到公寓。', pois: ['moynihan'] },
       { t: '14:30', text: `公寓一般 15:00 后才能入住，早到先和房东约好放行李。然后从 ${T.nyc} 坐 B/Q 或 R 线到 34 St–Herald Sq（约 20 分钟），开始下午的中城 7 站。` },

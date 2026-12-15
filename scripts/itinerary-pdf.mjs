@@ -47,9 +47,9 @@ const REFS = PRIV.flightRefs;
 
 // 酒店地址（英文，按订单原文；纽约公寓地址待房东确认）
 const HOTEL_EN = {
-  bos: ['Hampton Inn &amp; Suites Boston Crosstown Center', '811 Massachusetts Ave, Boston, MA 02118', '+1 617-445-6400'],
+  bos: ['DoubleTree by Hilton Hotel Boston Bayside', '240 Mt Vernon St, Boston, MA 02125', '+1 617-822-3600'],
   dc: ['Hilton Garden Inn Washington DC/U.S. Capitol', '1225 First St NE, Washington, DC 20002', '+1 202-408-4870'],
-  phl: ['Wyndham Philadelphia Historic District', '400 Arch St, Philadelphia, PA 19106', '+1 215-923-8660'],
+  phl: ['Live! Casino &amp; Hotel Philadelphia', '900 Packer Ave, Philadelphia, PA 19148', '+1 833-472-5483'],
   // 纽约：实际住的 AVA Fort Greene 公寓（2026-11-14 确定）。房号从 private/itinerary.json 读。
   nyc: ['AVA Fort Greene' + (PRIV.nycUnit ? ', ' + esc0(PRIV.nycUnit) : ''), '343 Gold St, Brooklyn, NY 11201', PRIV.nycContact || '']
 };
@@ -57,7 +57,7 @@ const HOTEL_EN = {
 function esc0(x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
 
 const DAYS = [
-  ['Fri 18 Dec', 'New York → Boston', 'Arrive JFK 10:55 on MF849 from Fuzhou; pick up rental car at JFK; drive to Boston; check in at hotel in the South End.'],
+  ['Fri 18 Dec', 'New York → Boston', 'Arrive JFK 10:55 on MF849 from Fuzhou; pick up rental car at JFK; drive to Boston; check in at hotel in Dorchester (Bayside).'],
   ['Sat 19 Dec', 'Boston', 'Harvard University, MIT, Beacon Hill, Boston Common, Quincy Market.'],
   ['Sun 20 Dec', 'Boston', 'USS Constitution at Charlestown Navy Yard; North End; Boston Celtics game, 20:00, TD Garden.'],
   ['Mon 21 Dec', 'Boston → Washington, D.C.', 'Drive to Washington; check in; White House and National Christmas Tree.'],
@@ -168,7 +168,7 @@ const html = `<!doctype html>
   <div class="fact"><dt>Entry</dt><dd>18 Dec 2026, New York JFK, on MF849 from Fuzhou</dd></div>
   <div class="fact"><dt>Exit</dt><dd>31 Dec 2026, Newark → Los Angeles → Beijing</dd></div>
   <div class="fact"><dt>Stay</dt><dd>13 nights, all accommodation pre-booked</dd></div>
-  <div class="fact"><dt>First night</dt><dd>Hampton Inn &amp; Suites Boston Crosstown Center, 811 Massachusetts Ave, Boston, MA 02118</dd></div>
+  <div class="fact"><dt>First night</dt><dd>DoubleTree by Hilton Hotel Boston Bayside, 240 Mt Vernon St, Boston, MA 02125</dd></div>
   <div class="fact"><dt>Return</dt><dd>Confirmed, United Airlines${PRIV.returnPnr ? ' PNR ' + esc(PRIV.returnPnr) : ''}</dd></div>
   <div class="fact"><dt>On arrival</dt><dd>Rental car picked up at JFK on 18 Dec, driven to Boston (approx. 4–5 hours)</dd></div>
   <div class="fact"><dt>Travel party</dt><dd>2 adults travelling together, no children</dd></div>

@@ -50,7 +50,13 @@ test('主包在 2MB 以内，且不含图片/视频（媒体一律走网络）',
   assert.deepEqual(media.map((m) => m.path), [], '这些大文件不该打进代码包');
 });
 
-test('共用代码是最新的：shared/ 和 src/ 一致', () => {
+test('共用代码是最新的：shared/ 和 src/ 一致', (t) => {
+  // Barry 明确要求「先只改网站、小程序不动」时，在 miniprogram/.sync-hold 里写明日期和原因，这一项跳过；
+  // 小程序要跟上时删掉那个文件，跑 node scripts/mp-sync-shared.mjs。
+  if (existsSync('miniprogram/.sync-hold')) {
+    t.skip(`小程序暂不同步：${readFileSync('miniprogram/.sync-hold', 'utf8').trim().split('\n')[0]}`);
+    return;
+  }
   // 用 --check 跑一次同步脚本；不一致会以退出码 1 结束
   assert.doesNotThrow(() => {
     execFileSync(process.execPath, ['scripts/mp-sync-shared.mjs', '--check'], { stdio: 'pipe' });

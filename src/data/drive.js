@@ -43,7 +43,7 @@ export const DROPOFF = {
 export const DRIVES = {
   s1: {
     from: 'JFK 机场', to: '波士顿酒店', mi: 215, h: '约 4 小时（周五下午常要 5 小时以上）', toll: 15,
-    route: 'Van Wyck（I-678）北 → Whitestone 大桥 → I-95 北沿康州海岸 → 罗德岛 → I-95/I-93 北进波士顿，Massachusetts Ave 出口下',
+    route: 'Van Wyck（I-678）北 → Whitestone 大桥 → I-95 北沿康州海岸 → 罗德岛 → I-95 → I-93 北进波士顿，15 号出口 Columbia Rd / JFK-UMass 下，酒店就在出口旁',
     tollNote: 'Whitestone 大桥收费（无人收费，按车牌或电子标签扣），之后基本不收费。',
     stops: ['康州 I-95 沿线的服务区（Darien、Milford、Madison）都有加油、厕所和快餐。'],
     risk: '这是全程最危险的一段：你们 12/17 下午从郑州出发，到 12/18 下午已经连续在路上 30 多个小时，再开 4–5 小时、后半段天黑。两人轮流开，每 60–90 分钟换人，困了就进服务区睡 20 分钟。'
@@ -58,7 +58,7 @@ export const DRIVES = {
   },
   s3: {
     from: '华盛顿', to: '费城酒店', mi: 140, h: '约 2.5 小时（上午出城）', toll: 20,
-    route: 'I-95 北 → 巴尔的摩 Fort McHenry 隧道 → 马里兰 I-95 收费段 → 特拉华 I-95 收费站 → 费城 I-95，Callowhill St / Old City 出口下',
+    route: 'I-95 北 → 巴尔的摩 Fort McHenry 隧道 → 马里兰 I-95 收费段 → 特拉华 I-95 收费站 → 费城 I-95 北，17 号出口 Broad St / Packer Ave 下，酒店就在出口旁',
     tollNote: '巴尔的摩隧道、马里兰 I-95 北行收费、特拉华 I-95 收费站。',
     stops: ['马里兰 I-95 的 Maryland House 服务区'],
     risk: '08:30 出发避开早高峰最堵的时段。下午在费城步行，车停在酒店不动。'
@@ -74,9 +74,9 @@ export const DRIVES = {
 
 // 停车：每晚估算（美元）。只算租车期间要过夜的城市
 export const PARKING = {
-  bos: { nightly: 40, note: '酒店停车场。12/19、12/20 车一直停着，出门坐地铁。' },
+  bos: { nightly: 27, note: '酒店露天停车场，约 $27/天。12/19、12/20 车一直停着，出门走 5 分钟坐红线。' },
   dc: { nightly: 50, note: '代客泊车或附近车库。12/22 全天坐地铁和步行。' },
-  phl: { nightly: 40, note: '酒店停车场。去球馆坐地铁，散场不堵车。' }
+  phl: { nightly: 0, note: '酒店停车楼，住客免费。球馆走路就到，车整晚不用动。' }
 };
 
 export const GAS = { mpg: 28, usdPerGal: 3.3 };
