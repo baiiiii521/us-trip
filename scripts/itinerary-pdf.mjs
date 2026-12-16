@@ -57,20 +57,21 @@ const HOTEL_EN = {
 function esc0(x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
 
 const DAYS = [
-  ['Fri 18 Dec', 'New York → Boston', 'Arrive JFK 10:55 on MF849 from Fuzhou; pick up rental car at JFK; drive to Boston; check in at hotel in Dorchester (Bayside).'],
-  ['Sat 19 Dec', 'Boston', 'Harvard University, MIT, Beacon Hill, Boston Common, Quincy Market.'],
-  ['Sun 20 Dec', 'Boston', 'USS Constitution at Charlestown Navy Yard; North End; Boston Celtics game, 20:00, TD Garden.'],
-  ['Mon 21 Dec', 'Boston → Washington, D.C.', 'Drive to Washington; check in; White House and National Christmas Tree.'],
-  ['Tue 22 Dec', 'Washington, D.C.', 'U.S. Capitol tour, Library of Congress, National Mall and memorials; Washington Wizards game, 19:00.'],
-  ['Wed 23 Dec', 'Washington → Philadelphia', 'Drive to Philadelphia; Independence Hall, Liberty Bell, Reading Terminal Market; Philadelphia 76ers game, 19:30.'],
-  ['Thu 24 Dec', 'Philadelphia → New York', 'Drive to Brooklyn and drop luggage at the apartment in Fort Greene; return rental car at Sixt Battery Park, Lower Manhattan; Fifth Avenue and Rockefeller Center Christmas Tree.'],
+  ['Thu 17 Dec', 'Zhengzhou → Fuzhou', 'MF8280 Zhengzhou 13:45 → Fuzhou 15:55; overnight transit in Fuzhou.'],
+  ['Fri 18 Dec', 'New York → Boston', 'MF849 lands at JFK 10:55. Pick up Sixt rental car at JFK 13:00 and drive to Boston (about 4–5 hours). Check in at DoubleTree Boston Bayside.'],
+  ['Sat 19 Dec', 'Boston', 'Harvard University, MIT, Newbury Street, Boston Public Garden, Beacon Hill, Faneuil Hall and Quincy Market.'],
+  ['Sun 20 Dec', 'Boston', 'USS Constitution, North End, Freedom Trail, Boston Public Library. Boston Celtics vs Detroit Pistons, 20:00, TD Garden.'],
+  ['Mon 21 Dec', 'Boston → Washington, D.C.', 'Drive to Washington with a lunch stop in New Haven (Yale campus). Check in at Hilton Garden Inn U.S. Capitol.'],
+  ['Tue 22 Dec', 'Washington, D.C.', 'U.S. Capitol tour, Library of Congress, National Mall, Lincoln and Jefferson Memorials. Washington Wizards vs Toronto Raptors, 19:00, Capital One Arena.'],
+  ['Wed 23 Dec', 'Washington → Philadelphia', 'Drive to Philadelphia and check in at Live! Casino & Hotel. Reading Terminal Market, LOVE Park, Independence Hall, Liberty Bell. Philadelphia 76ers vs Houston Rockets, 19:30, Xfinity Mobile Arena.'],
+  ['Thu 24 Dec', 'Philadelphia → New York', 'Drive to Brooklyn and drop luggage at AVA Fort Greene. Return the rental car at Sixt Battery Park, Lower Manhattan, by 12:15. Christmas Eve walk in Midtown: Macy’s, Bryant Park, Grand Central, Rockefeller Center, The Plaza.'],
   ['Fri 25 Dec', 'New York', 'Christmas Day: Central Park, Chinatown, Dyker Heights Christmas lights.'],
-  ['Sat 26 Dec', 'New York', 'Brooklyn Bridge, DUMBO, Brooklyn Heights Promenade; Brooklyn Nets game, 18:00, Barclays Center.'],
-  ['Sun 27 Dec', 'New York', 'Metropolitan Museum of Art, Grand Central Terminal, Times Square.'],
-  ['Mon 28 Dec', 'New York', 'Staten Island Ferry, Wall Street, 9/11 Memorial, High Line and Chelsea Market.'],
-  ['Tue 29 Dec', 'New York', 'Flexible day for sightseeing and rest.'],
-  ['Wed 30 Dec', 'New York', 'Shopping and last sightseeing; early night before the early flight.'],
-  ['Thu 31 Dec', 'New York → Los Angeles → Beijing', 'UA2434 EWR 06:00 → LAX 09:12; afternoon Santa Monica and Venice Beach; UA771 LAX 23:35 → Beijing.']
+  ['Sat 26 Dec', 'New York', 'Brooklyn Bridge, DUMBO, Brooklyn Heights Promenade. Brooklyn Nets vs New Orleans Pelicans, 18:00, Barclays Center.'],
+  ['Sun 27 Dec', 'New York', 'Metropolitan Museum of Art, Upper East Side, Grand Central Terminal, Times Square.'],
+  ['Mon 28 Dec', 'New York', 'Staten Island Ferry, Wall Street, 9/11 Memorial, SoHo, Chelsea Market, High Line.'],
+  ['Tue 29 Dec', 'New York', 'Flexible day: Flushing, Roosevelt Island Tramway or Harlem.'],
+  ['Wed 30 Dec', 'New York', 'Shopping on Fifth Avenue; pack and rest. Taxi to Newark Airport at 02:30 on 31 Dec.'],
+  ['Thu 31 Dec', 'New York → Los Angeles → Beijing', 'UA2434 Newark 06:00 → Los Angeles 09:12. Afternoon in Santa Monica and Venice Beach. UA771 Los Angeles 23:35 → Beijing, arriving 2 Jan 2027.']
 ];
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -109,7 +110,7 @@ const html = `<!doctype html>
   * { box-sizing: border-box; }
   body { margin: 0; font: 9.1pt/1.42 "Helvetica Neue", Helvetica, Arial, sans-serif; color: #111; }
   h1 { font-size: 19pt; margin: 0; letter-spacing: .2px; }
-  h2 { font-size: 8.2pt; text-transform: uppercase; letter-spacing: 1.2px; color: #666; margin: 11px 0 4px;
+  h2 { font-size: 8.2pt; text-transform: uppercase; letter-spacing: 1.2px; color: #666; margin: 9px 0 3px;
        border-bottom: .8px solid #ddd; padding-bottom: 2px; font-weight: 700; }
   .sub { font-size: 9.6pt; color: #333; margin: 3px 0 0; }
   .kicker { font-size: 7.6pt; letter-spacing: 1.6px; text-transform: uppercase; color: #999; margin: 0 0 3px; }
@@ -121,7 +122,7 @@ const html = `<!doctype html>
   table.days td:nth-child(2), table.days th:nth-child(2) { width: 150px; padding-right: 14px; }
   th { text-align: left; font-size: 7.6pt; text-transform: uppercase; letter-spacing: .6px; color: #777;
        font-weight: 600; padding: 2px 6px 3px 0; border-bottom: .8px solid #ddd; }
-  td { padding: 4px 6px 4px 0; border-bottom: .6px solid #eee; vertical-align: top; }
+  td { padding: 3px 6px 3px 0; border-bottom: .6px solid #eee; vertical-align: top; }
   tr:last-child td { border-bottom: 0; }
   .mono { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 8.6pt; }
   .dim { color: #666; }
@@ -138,7 +139,7 @@ const html = `<!doctype html>
   .box { border: .8px solid #ddd; border-radius: 3px; padding: 7px 10px; background: #fafafa; font-size: 8.4pt; }
   .box p { margin: 0 0 4px; } .box p:last-child { margin: 0; }
   .page2 { page-break-before: always; }
-  .foot { margin-top: 10px; padding-top: 5px; border-top: .8px solid #ddd; font-size: 7.4pt; color: #888;
+  .foot { margin-top: 6px; padding-top: 5px; border-top: .8px solid #ddd; font-size: 7.4pt; color: #888;
           display: flex; justify-content: space-between; }
   .sig { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; font-size: 8.4pt; color: #555; }
   .sig div { border-top: .8px solid #888; padding-top: 4px; }
@@ -170,7 +171,8 @@ const html = `<!doctype html>
   <div class="fact"><dt>Stay</dt><dd>13 nights, all accommodation pre-booked</dd></div>
   <div class="fact"><dt>First night</dt><dd>DoubleTree by Hilton Hotel Boston Bayside, 240 Mt Vernon St, Boston, MA 02125</dd></div>
   <div class="fact"><dt>Return</dt><dd>Confirmed, United Airlines${PRIV.returnPnr ? ' PNR ' + esc(PRIV.returnPnr) : ''}</dd></div>
-  <div class="fact"><dt>On arrival</dt><dd>Rental car picked up at JFK on 18 Dec, driven to Boston (approx. 4–5 hours)</dd></div>
+  <div class="fact"><dt>On arrival</dt><dd>Rental car (Sixt) picked up at JFK on 18 Dec, driven to Boston (approx. 4–5 hours); returned in Manhattan on 24 Dec</dd></div>
+  <div class="fact"><dt>Last address</dt><dd>AVA Fort Greene, 343 Gold St, Brooklyn, NY 11201 (24–31 Dec)</dd></div>
   <div class="fact"><dt>Travel party</dt><dd>2 adults travelling together, no children</dd></div>
 </div>
 

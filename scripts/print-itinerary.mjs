@@ -1,7 +1,8 @@
 // 打印版路线和行程单（中文，A4 竖版，黑白打印也清楚）。内容直接读 src/data，和网站、小程序同一份。
-// 不放确认号、护照号这类个人信息：纸会丢，表格里留了手写位置。
+// 自己用的版本：订单号、酒店确认号从 private/itinerary.json 填进去（没有那个文件就留手写空格）；护照号不印。
+// 产物只在 print/（不进 git、不上网站）。
 //   node scripts/print-itinerary.mjs   → print/美东行程单.pdf（同目录留 html）
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { spawn } from 'node:child_process';
@@ -23,6 +24,10 @@ const OUT = resolve('print');
 mkdirSync(OUT, { recursive: true });
 const CHROME = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const PRIV = existsSync('private/itinerary.json') ? JSON.parse(readFileSync('private/itinerary.json', 'utf8')) : {};
+const HREF = PRIV.hotelRefs || {};
+const real = (v) => v && !/X{3,}|待|填/.test(String(v));
+const CAR_NO = PRIV.car && real(PRIV.car['确认号']) ? PRIV.car['确认号'] : '';
 const state = structuredClone(DEFAULTS);
 const days = buildDays(state);
 const zh = (c) => (CITIES[c] ? CITIES[c].zh : c);
@@ -62,7 +67,7 @@ const overview = days.map((d, i) => {
   return `<tr><td class="t">${i + 1}</td><td class="t"><b>${d.md}</b> ${esc(d.wd)}</td><td>${esc(zh(d.city))}</td><td>${esc(d.title)}</td><td class="t">${lg ? `开车 ${LEG_NO[lg.leg]}` : d.id === '1231' ? '飞机' : ''}</td><td>${g ? esc(GAMES[g.game].title) + ' ' + GAMES[g.game].time : ''}</td></tr>`;
 }).join('');
 const cover = `<section class="sheet">
-  <header class="doc"><h1>美东圣诞篮球行</h1><p>路线和行程单 · 2026.12.18 – 12.31 · 2 人 · 全程自驾约 900 英里 · 4 场 NBA</p></header>
+  <header class="doc"><h1>美东圣诞篮球行</h1><p>路线和行程单 · 2026.12.18 – 12.31 · ${(PRIV.travellers || []).map((t) => esc(t.name)).join('、') || '2 人'} · 全程自驾约 900 英里 · 4 场 NBA</p></header>
   <div class="route">${routeMap()}
     <ol class="seq">
       <li><b>12/17</b>郑州 → 福州，住一晚</li>
@@ -83,20 +88,33 @@ const cover = `<section class="sheet">
 </section>`;
 
 // ---------- 预订和电话 ----------
-const flightRows = FLIGHTS.flatMap((f) => f.segments.map((s) => `<tr><td class="t"><b>${esc(s.flight)}</b></td><td>${esc(s.dep)}<br><span class="t">${esc(s.depTime)}</span></td><td>${esc(s.arr)}<br><span class="t">${esc(s.arrTime)}</span>${s.arrNote ? `<small>${esc(s.arrNote)}</small>` : ''}</td><td class="blank"></td></tr>`)).join('');
-const hotelRows = HOTELS.map((h) => `<tr><td class="t"><b>${h.checkIn}–${h.checkOut}</b><br>${h.nights} 晚</td><td><b>${esc(h.zh)}</b><br>${esc(h.en)}<br>${esc(h.addr)}${h.tel ? `<br><span class="t">${esc(h.tel)}</span>` : ''}</td><td class="blank"></td></tr>`).join('');
+// 机票订单号：从英文原文里取出订单号、PNR、票号，写成中文的一行（护照号不印）
+function flightRefLines() {
+  return (PRIV.flightRefs || []).map((r) => {
+    const t = String(r);
+    const legs = (t.match(/[A-Z]{2}\d{3,4}(?:\s*\/\s*[A-Z]{2}\d{3,4})*/) || [''])[0];
+    const ref = (t.match(/booking reference\s+(\w+)/i) || [])[1];
+    const pnr = (t.match(/PNR\s+(\w+)/) || [])[1];
+    const tickets = t.match(/\d{3}-\d{10}/g) || [];
+    const parts = [ref && `订单号 ${ref}`, pnr && `PNR ${pnr}`, tickets.length && `票号 ${tickets.join('、')}`].filter(Boolean);
+    return `${/^Return/i.test(t) ? '回程' : '去程'} ${legs}：${parts.join('，') || '见电子客票'}`;
+  });
+}
+const flightRows = FLIGHTS.flatMap((f) => f.segments.map((s) => `<tr><td class="t"><b>${esc(s.flight)}</b></td><td>${esc(s.dep)}<br><span class="t">${esc(s.depTime)}</span></td><td>${esc(s.arr)}<br><span class="t">${esc(s.arrTime)}</span>${s.arrNote ? `<small>${esc(s.arrNote)}</small>` : ''}</td></tr>`)).join('');
+const hotelRows = HOTELS.map((h) => `<tr><td class="t"><b>${h.checkIn}–${h.checkOut}</b><br>${h.nights} 晚</td><td><b>${esc(h.zh)}</b><br>${esc(h.en)}<br>${esc(h.addr)}${h.tel ? `<br><span class="t">${esc(h.tel)}</span>` : ''}</td><td>${h.city === 'nyc' ? (PRIV.nycUnit ? '房号 ' + esc(PRIV.nycUnit) : '') : esc(String(HREF[h.city] || '').replace(/Trip\.com order/g, '携程订单').replace(/Hotel confirmation/g, '<br>酒店确认号').split(' · ').filter((x) => /\d/.test(x)).join('')).replace(/&lt;br&gt;/g, '<br>')}${h.room ? `<small>${esc(h.room)}</small>` : ''}${h.payAtHotelCny ? `<small>到店另付约 ¥${h.payAtHotelCny}</small>` : ''}</td></tr>`).join('');
 const gameRows = GAME_ORDER.map((id) => { const g = GAMES[id], a = POI[g.arena]; return `<tr><td class="t"><b>${g.date}</b> ${esc(g.wd)}<br>${g.time}</td><td><b>${esc(g.title)}</b><br>${esc(a.name)} · ${esc(a.q)}</td><td>${esc(gameStatus(id).label)}</td><td class="blank"></td></tr>`; }).join('');
 const reserve = `<section class="sheet brk">
   <h2 class="first">机票</h2>
-  <table><thead><tr><th>航班</th><th>出发</th><th>到达</th><th class="w">订单号（手写）</th></tr></thead><tbody>${flightRows}</tbody></table>
+  <table><thead><tr><th>航班</th><th>出发</th><th>到达</th></tr></thead><tbody>${flightRows}</tbody></table>
+  ${flightRefLines().length ? `<ul class="refs">${flightRefLines().map((r) => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}
   <p class="cap">${FLIGHTS.map((f) => esc(f.note)).join(' ')}</p>
   <h2>住宿</h2>
-  <table><thead><tr><th>日期</th><th>酒店</th><th class="w">确认号（手写）</th></tr></thead><tbody>${hotelRows}</tbody></table>
+  <table><thead><tr><th>日期</th><th>酒店</th><th class="w">订单 / 确认号</th></tr></thead><tbody>${hotelRows}</tbody></table>
   <h2>租车 · ${esc(RENTAL.company)} ${esc(RENTAL.car)}</h2>
   <table><tbody>
     <tr><td class="t"><b>取车</b><br>${PICKUP.jfk.md} ${PICKUP.jfk.at}</td><td><b>${esc(PICKUP.jfk.place)}</b><br>${esc(PICKUP.jfk.how)}</td></tr>
     <tr><td class="t"><b>还车</b><br>${DROPOFF.md}</td><td><b>${esc(DROPOFF.at)} · ${esc(DROPOFF.place)}</b><br>${esc(DROPOFF.q)}<br>${esc(DROPOFF.hours)}</td></tr>
-    <tr><td><b>手写</b></td><td>确认号 ______________________　道路救援电话 ______________________　车牌 ______________</td></tr>
+    <tr><td><b>确认号</b></td><td>${CAR_NO ? esc(CAR_NO) : '______________________'}　道路救援电话 ______________________　车牌 ______________</td></tr>
   </tbody></table>
   <h2>球赛</h2>
   <table><thead><tr><th>时间</th><th>对阵和球馆</th><th>状态</th><th class="w">座位（手写）</th></tr></thead><tbody>${gameRows}</tbody></table>
@@ -195,6 +213,7 @@ li > div { min-width: 0; padding-bottom: 4.5pt; }
 .ck { color: #111; }
 .foot { margin-top: 2pt; padding: 4pt 6pt; background: #f1f1ef; font-size: 8.6pt; line-height: 1.45; break-inside: avoid; }
 .foot p { margin: 0 0 2pt; } .foot p:last-child { margin: 0; }
+.refs { margin: 3pt 0 0; padding-left: 12pt; font-size: 8.6pt; list-style: disc; } .refs li { display: list-item; margin-bottom: 1pt; }
 .lines i { display: block; height: 23pt; border-bottom: .5pt solid #999; }
 `;
 const html = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>美东圣诞篮球行 · 路线和行程单</title><style>${CSS}</style></head><body>${cover}${reserve}${dayHtml}${confirm}</body></html>`;
